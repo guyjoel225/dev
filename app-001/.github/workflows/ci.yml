@@ -1,21 +1,29 @@
-name: run my tests
+name: run my ci/cd
 
 on:
     push:
         branches:
             - main
-
 jobs:
-    test:
+    runner:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v6
-            - name: uses node
-                uses: actions/setup-node@v6
-                with:
-                    node-version: 26
+            - name: Checkout repository
+              uses: actions/checkout@v6
+            - name: setup node
+              uses: actions/setup-node@v6
+              with: node-version: 26
             - name: install dependencies
-                run: npm install
+              run: npm ci
+              cache: npm
             - name: run tests
-                run: npm test
+              run: npm test
 
+            - name: run typecheck
+              run: npm run typecheck
+
+            - name: run sum.ts
+              run: npm start
+
+            - name: build project
+              run: npm run build
