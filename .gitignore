@@ -1,0 +1,130 @@
+
+# ==========================================
+# NODE.JS
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# ENVIRONNEMENT ET SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# TYPESCRIPT
+# ==========================================
+dist/
+*.tsbuildinfo
+
+# ==========================================
+# TESTS
+# ==========================================
+coverage/
+.nyc_output/
+
+# ==========================================
+# LOGS
+# ==========================================
+logs/
+*.log
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# ==========================================
+# TERRAFORM
+# ==========================================
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# ==========================================
+# IDE / VS CODE
+# ==========================================
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# SYSTEME
+# ==========================================
+.DS_Store
+Thumbs.db
+```
+
+## 3. Ce que tu dois conserver dans Git
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center" gap={2}>
+    <icon name="check-circle-filled" color="success"/>
+    **À conserver**
+  </row>
+  - `src/` : ton code source.
+  - `tests/` : tes tests Vitest.
+  - `package.json` : dépendances et scripts.
+  - `package-lock.json` : verrouillage des versions.
+  - `tsconfig.json` : configuration TypeScript.
+  - `vitest.config.ts` : configuration des tests.
+  - `.github/workflows/ci.yml` : pipeline GitHub Actions.
+  - `.gitignore` : règles d'exclusion.
+  - `.env.example` : modèle des variables d'environnement sans secrets.
+  <divider color="subtle"/>
+  <row align="center" gap={2}>
+    <icon name="x-circle" color="danger"/>
+    **À ignorer**
+  </row>
+  - `node_modules/`
+  - `.env`
+  - `dist/`
+  - `coverage/`
+  - Les logs.
+  - Les fichiers temporaires et caches.
+</box>
+
+## 4. Vérifier les exclusions
+
+Depuis la racine du projet :
+
+```bash
+git check-ignore -v node_modules/
+git check-ignore -v .env
+git check-ignore -v dist/
+git check-ignore -v coverage/
+```
+
+Pour voir ce que Git considère comme non suivi :
+
+```bash
+git status --short
+```
+
+Si certains fichiers ignorés étaient déjà suivis par Git, il faudra les retirer de l'index :
+
+```bash
+git rm -r --cached node_modules
+git rm --cached .env
+```
+
+## 5. Premier commit propre
+
+```bash
+git add .
+git status
+git commit -m "chore: initialize Node.js TypeScript project with Vitest and CI"
+git push
+```
+
+**Mon conseil :** conserve impérativement `package-lock.json` et `.github/workflows/ci.yml`. Le premier garantit la reproductibilité de tes installations, le second permet à GitHub Actions d'exécuter automatiquement ta pipeline CI/CD.
