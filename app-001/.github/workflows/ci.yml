@@ -1,0 +1,21 @@
+name: run my tests
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - name: uses node
+                uses: actions/setup-node@v6
+                with:
+                    node-version: 26
+            - name: install dependencies
+                run: npm install
+            - name: run tests
+                run: npm test
+
