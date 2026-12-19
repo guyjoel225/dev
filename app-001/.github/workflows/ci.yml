@@ -1,31 +1,38 @@
-name: run my ci/cd
+
+name: Run my CI/CD
 
 on:
-    push:
-        branches:
-            - main
+  push:
+    branches:
+      - main
+
 jobs:
-    runner:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v6
-            - name: setup node
-              uses: actions/setup-node@v6
-              with:
-                node-version: 26
-                cache: npm
-            - name: install dependencies
-              run: npm ci
+  runner:
+    runs-on: ubuntu-latest
 
-            - name: run tests
-              run: npm test
+    defaults:
+      run:
+        working-directory: ./app-001
 
-            - name: run typecheck
-              run: npm run typecheck
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-            - name: run sum.ts
-              run: npm start
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: app-001/package-lock.json
 
-            - name: build project
-              run: npm run build
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Run typecheck
+        run: npm run typecheck
+
+      - name: Build project
+        run: npm run build
